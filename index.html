@@ -252,6 +252,11 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Sego
 .batch-tbl tr.active td { background: var(--blue-l); font-weight: 600; }
 .batch-tbl tr:last-child td { border-bottom: none; }
 
+/* UKP KPI cards */
+.p-kpi { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
+.p-kpi-val { font-size: 22px; font-weight: 700; color: var(--text1); line-height: 1.2; }
+.p-kpi-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: .03em; }
+
 /* Beasiswa 3-metric mini cards */
 .bea-3cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
 .bea-4cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
@@ -1662,13 +1667,15 @@ async function _uskp(t,c,thn){
 // ============================================================
 async function popupUKP(t,c){
   const thn=selTahun();
+  const selesai=t.total_selesai||0;
   document.getElementById('popup-sub').textContent=
-    `${fmtN(t.total||0)} pendaftar · ${fmtN(t.lulus)} lulus (${t.pct_lulus}%)`;
+    `${fmtN(selesai)} selesai · ${fmtN(t.lulus||0)} lulus (${t.pct_lulus||0}%) · ${fmtN(t.total||0)} total pendaftar`;
   document.getElementById('popup-body').innerHTML=`
     <div class="p-filter-row">
       <span style="font-size:11px;color:var(--text3)">Filter:</span>
       ${tahunSelect('ukp-f-thn',t,thn,'reloadUKP()')}
-      <select class="p-filter-sel" id="ukp-f-batch"   onchange="reloadUKP()"><option value="">Semua Batch</option></select>
+      <select class="p-filter-sel" id="ukp-f-gelombang" onchange="reloadUKP()"><option value="">Semua Gelombang</option></select>
+      <select class="p-filter-sel" id="ukp-f-periode" onchange="reloadUKP()"><option value="">Semua Periode</option></select>
       <select class="p-filter-sel" id="ukp-f-tingkat" onchange="reloadUKP()"><option value="">Semua Tingkat</option></select>
     </div>
     <div id="ukp-body"><div class="p-loading">Memuat detail...</div></div>`;
@@ -1682,124 +1689,324 @@ window.reloadUKP=async()=>{
   b.innerHTML='<div class="p-loading">Memuat detail...</div>';
   await _ukp(t,c,thn);
 };
+// Destroy previous UKP chart instances
+let _ukpChartA=null, _ukpChartC=null, _ukpChartStack=null;
+const UKP_TING_COLORS={'A':'#257de0','B':'#f47230','C':'#00b894','D':'#f2a600','E':'#ee7fac','F':'#008a17'};
+const UKP_TING_ORDER=['A','B','C','D','E','F'];
+function _ukpTingColor(tk){ return UKP_TING_COLORS[tk]||'#6a4ce2'; }
+function _ukpSortTing(arr){ return [...UKP_TING_ORDER.filter(k=>arr.includes(k)),...arr.filter(k=>!UKP_TING_ORDER.includes(k)).sort()]; }
+function _ukpNormTingkat(r){ return (r.tingkat||'').replace(/tingkat\s*/i,'').trim().toUpperCase(); }
+function _ukpDestroyCharts(){
+  [_ukpChartA,_ukpChartC,_ukpChartStack].forEach(ch=>{if(ch)try{ch.destroy();}catch(e){}});
+  _ukpChartA=null;_ukpChartC=null;_ukpChartStack=null;
+}
+
 async function _ukp(t,c,thn){
-  const selBatch  =document.getElementById('ukp-f-batch')?.value||'';
+  const selGelombang=document.getElementById('ukp-f-gelombang')?.value||'';
+  const selPeriode=document.getElementById('ukp-f-periode')?.value||'';
   const selTingkat=document.getElementById('ukp-f-tingkat')?.value||'';
   const b=document.getElementById('ukp-body');if(!b)return;
   const rows=await loadDetail(teamSlug('UKP'),thn);
   const allYr=filterRows(rows,thn,-1);
 
-  const normTingkat=r=>(r.tingkat||'').replace(/tingkat\s*/i,'').trim().toUpperCase();
-
-  // Isi dropdown batch
-  const batchSel=document.getElementById('ukp-f-batch');
-  if(batchSel){
-    const batches=[...new Set(allYr.map(r=>r.batch).filter(Boolean))].sort();
-    const cur=batchSel.value;
-    batchSel.innerHTML='<option value="">Semua Batch</option>'+batches.map(v=>`<option value="${v}"${v===cur?' selected':''}>${v}</option>`).join('');
+  // --- Populate dropdowns ---
+  const gelSel=document.getElementById('ukp-f-gelombang');
+  if(gelSel){
+    const gelList=[...new Set(allYr.map(r=>r.gelombang).filter(v=>v!=null))].sort((a,bx)=>a-bx);
+    const cur=gelSel.value;
+    gelSel.innerHTML='<option value="">Semua Gelombang</option>'+gelList.map(v=>`<option value="${v}"${String(v)===cur?' selected':''}>Gelombang ${v}</option>`).join('');
   }
-
-  // Isi dropdown tingkat
+  const periodeSel=document.getElementById('ukp-f-periode');
+  if(periodeSel){
+    const periodeList=[...new Set(allYr.map(r=>r.periode).filter(v=>v!=null))].sort((a,bx)=>a-bx);
+    const cur=periodeSel.value;
+    periodeSel.innerHTML='<option value="">Semua Periode</option>'+periodeList.map(v=>`<option value="${v}"${String(v)===cur?' selected':''}>Periode ${v}</option>`).join('');
+  }
   const tingkatSel=document.getElementById('ukp-f-tingkat');
   if(tingkatSel){
-    const rawTingkats=[...new Set(allYr.map(normTingkat).filter(Boolean))];
-    const ORDER=['A','B','C'];
-    const tingkats=[...ORDER.filter(k=>rawTingkats.includes(k)),...rawTingkats.filter(k=>!ORDER.includes(k))];
+    const rawT=[...new Set(allYr.map(_ukpNormTingkat).filter(Boolean))];
+    const tingkats=_ukpSortTing(rawT);
     const cur=tingkatSel.value;
     tingkatSel.innerHTML='<option value="">Semua Tingkat</option>'+tingkats.map(v=>`<option value="${v}"${v===cur?' selected':''}>Tingkat ${v}</option>`).join('');
   }
 
-  // Filter — semua rows adalah pendaftar (tidak ada konsep kehadiran)
+  // --- Filter rows ---
   const filAll=allYr.filter(r=>
-    (!selBatch   || r.batch===selBatch) &&
-    (!selTingkat || normTingkat(r)===selTingkat)
+    (!selGelombang || String(r.gelombang)===selGelombang) &&
+    (!selPeriode || String(r.periode)===selPeriode) &&
+    (!selTingkat || _ukpNormTingkat(r)===selTingkat)
   );
-  const lulus=filAll.filter(r=>r.lulus).length;
+  const lulusCnt=filAll.filter(r=>r.lulus).length;
+  const tidakCnt=filAll.length-lulusCnt;
+  const pctLulus=filAll.length>0?(lulusCnt/filAll.length*100).toFixed(1):0;
 
-  // Batch map — semua rows dihitung (tidak ada filter hadir)
-  const bMap={};
-  (allYr||[]).forEach(r=>{
-    const b=r.batch||'(tanpa batch)';
-    if(!bMap[b])bMap[b]={batch:b,hadir:0,lulus:0};
-    bMap[b].hadir++;
-    if(r.lulus)bMap[b].lulus++;
-  });
-  const bData=Object.values(bMap).sort((a,b)=>a.batch.localeCompare(b.batch));
-
-  // Distribusi kelulusan
-  const kelDist={};
-  filAll.forEach(r=>{ const k=r.kelulusan||'(kosong)'; kelDist[k]=(kelDist[k]||0)+1; });
-  const kelEntries=Object.entries(kelDist).filter(([k])=>k!=='(kosong)').sort((a,b)=>b[1]-a[1]);
-  const totalPendaftar=filAll.length;
-
-  const KEL_COLOR={
-    'lulus':       '#059669',
-    'tidak lulus': '#DC2626',
-    'batal':       '#9CA3AF',
-    'mengulang':   '#D97706',
-  };
-  function kelColor(k){ return KEL_COLOR[k.toLowerCase()] || '#6B7280'; }
-
-  const kelHTML=kelEntries.length
-    ? '<div class="p-dist">'+kelEntries.map(([k,n])=>{
-        const pct=totalPendaftar>0?Math.round(n/totalPendaftar*100):0;
-        const col=kelColor(k);
-        return '<div class="p-dist-row">'
-          +'<div class="p-dist-lbl">'+k+'</div>'
-          +'<div class="p-dist-bar" style="max-width:none;flex:1"><div class="p-dist-fill" style="width:'+pct+'%;background:'+col+'"></div></div>'
-          +'<div class="p-dist-n" style="color:'+col+'">'+fmtN(n)+' ('+pct+'%)</div>'
-          +'</div>';
-      }).join('')+'</div>'
-    : '<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>';
-
-  // Funnel tanpa hadir: pendaftar → lolos verifikasi → lulus
-  const fnFil=thn==='semua'?null:{
-    pendaftar:        filAll.length,
-    lolos_verifikasi: filAll.filter(r=>r.lolos_verif).length,
-    lulus:            lulus,
-  };
-  const belumPenetapanKelulusan = filAll.length>0 && filAll.every(r=>!r.kelulusan || !String(r.kelulusan).trim());
-
-  // Tingkat stacked bar
-  const tingm={};
-  filAll.forEach(r=>{
-    const k=normTingkat(r); if(!k)return;
-    if(!tingm[k])tingm[k]={a:0,b:0};
-    r.lulus?tingm[k].a++:tingm[k].b++;
-  });
-  const ORDER_T=['A','B','C'];
-  const tingE=[...ORDER_T.filter(k=>tingm[k]),...Object.keys(tingm).filter(k=>!ORDER_T.includes(k))]
-    .map(k=>({label:'Tingkat '+k,a:tingm[k].a,b:tingm[k].b}));
-
-  const parts=[selBatch,selTingkat?'Tingkat '+selTingkat:''].filter(Boolean);
+  // --- Labels ---
+  const parts=[selGelombang?'Gel. '+selGelombang:'',selPeriode?'Per. '+selPeriode:'',selTingkat?'Ting. '+selTingkat:''].filter(Boolean);
   const filterLabel=parts.length?parts.join(' · '):(thn==='semua'?'Semua Tahun':String(thn));
   const thnLabel=thn==='semua'?'Semua Tahun':String(thn);
-  const funnelBlock=fnFil
-    ?psBlock('Funnel — '+filterLabel,funnelChart([
-        {label:'Pendaftar',        n:fnFil.pendaftar},
-        {label:'Lolos Verifikasi', n:fnFil.lolos_verifikasi},
-        {label:'Lulus',            n:fnFil.lulus, note: belumPenetapanKelulusan?'dalam proses penetapan kelulusan':undefined},
-      ],c.color))
-    :'';
+
+  // --- Periode map (for Opsi A bar chart & table) ---
+  const pMap={};
+  filAll.forEach(r=>{
+    const pk=r.periode!=null?String(r.periode):'?';
+    if(!pMap[pk])pMap[pk]={periode:pk,selesai:0,lulus:0,tingkat:''};
+    pMap[pk].selesai++;
+    if(r.lulus)pMap[pk].lulus++;
+    const tk=_ukpNormTingkat(r);
+    if(tk && !pMap[pk].tingkat) pMap[pk].tingkat=tk;
+  });
+  const pData=Object.values(pMap).sort((a,bx)=>{
+    const na=parseInt(a.periode),nb=parseInt(bx.periode);
+    if(!isNaN(na)&&!isNaN(nb))return na-nb;
+    return a.periode.localeCompare(bx.periode);
+  });
+
+  // --- Gelombang data (for Opsi C line chart) from summary ---
+  const gelRaw=t.gelombang_by_year||{};
+  let gelForYear={};
+  if(thn==='semua'){
+    Object.values(gelRaw).forEach(gMap=>{
+      Object.entries(gMap).forEach(([g,tingObj])=>{
+        if(!gelForYear[g])gelForYear[g]={};
+        Object.entries(tingObj).forEach(([tk,v])=>{
+          if(!gelForYear[g][tk])gelForYear[g][tk]={selesai:0,lulus:0};
+          gelForYear[g][tk].selesai+=v.selesai;
+          gelForYear[g][tk].lulus+=v.lulus;
+        });
+      });
+    });
+  } else {
+    gelForYear=gelRaw[String(thn)]||{};
+  }
+  const gelKeys=Object.keys(gelForYear).map(Number).sort((a,bx)=>a-bx);
+  const gelTingkatan=_ukpSortTing([...new Set(gelKeys.flatMap(g=>Object.keys(gelForYear[String(g)]||{})))]);
+
+  // --- Heatmap data: tingkat × periode, value = % lulus ---
+  const hmTingkatan=_ukpSortTing([...new Set(filAll.map(_ukpNormTingkat).filter(Boolean))]);
+  const hmPeriodes=[...new Set(filAll.map(r=>r.periode).filter(v=>v!=null))].sort((a,bx)=>a-bx);
+  const hmData={};
+  filAll.forEach(r=>{
+    const tk=_ukpNormTingkat(r);const pk=r.periode;
+    if(!tk||pk==null)return;
+    const key=tk+'|'+pk;
+    if(!hmData[key])hmData[key]={s:0,l:0};
+    hmData[key].s++;
+    if(r.lulus)hmData[key].l++;
+  });
+
+  // --- % Lulus per tingkat (horizontal bar) ---
+  const tingAgg={};
+  filAll.forEach(r=>{
+    const tk=_ukpNormTingkat(r);if(!tk)return;
+    if(!tingAgg[tk])tingAgg[tk]={s:0,l:0};
+    tingAgg[tk].s++;
+    if(r.lulus)tingAgg[tk].l++;
+  });
+  const tingBar=_ukpSortTing(Object.keys(tingAgg)).map(tk=>({
+    label:'Tingkat '+tk,tk,selesai:tingAgg[tk].s,lulus:tingAgg[tk].l,
+    pct:tingAgg[tk].s>0?Math.round(tingAgg[tk].l/tingAgg[tk].s*100):0
+  }));
+
+  // --- Stacked bar komposisi per periode ---
+  const stackPeriodes=pData.filter(p=>p.selesai>0);
+
+  // --- BUILD HTML ---
+  _ukpDestroyCharts();
+
   b.innerHTML=`
-    <div style="font-size:11px;color:var(--text3);margin-bottom:4px">${fmtN(filAll.length)} pendaftar — ${filterLabel}</div>
-    <div class="p-grid2">
-      ${psBlock('Distribusi Kelulusan — '+filterLabel, kelHTML)}
-      ${funnelBlock || '<div></div>'}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+      <div class="p-kpi"><div class="p-kpi-val">${fmtN(filAll.length)}</div><div class="p-kpi-lbl">Selesai</div></div>
+      <div class="p-kpi"><div class="p-kpi-val" style="color:#059669">${pctLulus}%</div><div class="p-kpi-lbl">Tingkat kelulusan</div></div>
+      <div class="p-kpi"><div class="p-kpi-val" style="color:#059669">${fmtN(lulusCnt)}</div><div class="p-kpi-lbl">Lulus</div></div>
+      <div class="p-kpi"><div class="p-kpi-val" style="color:#DC2626">${fmtN(tidakCnt)}</div><div class="p-kpi-lbl">Tidak lulus</div></div>
     </div>
-    ${psBlock('Sebaran Tingkat — Lulus vs Lainnya ('+filterLabel+')',stackedBars(tingE,c.color,c.cb,'Lulus','Lainnya'))}
-    ${psBlock('Tabel Batch — '+thnLabel,batchTableUKP(bData))}`;
+
+    ${psBlock('% Lulus per Periode — '+filterLabel,
+      pData.length>0
+        ?'<div style="position:relative;height:260px"><canvas id="ukp-chartA"></canvas></div>'
+        :'<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>'
+    )}
+
+    ${psBlock('Tren % Lulus per Gelombang & Tingkatan — '+thnLabel,
+      gelKeys.length>0
+        ?'<div style="position:relative;height:260px"><canvas id="ukp-chartC"></canvas></div>'
+        :'<div style="font-size:11px;color:var(--text3)">Tidak ada data gelombang</div>'
+    )}
+
+    ${psBlock('Heatmap Tingkat × Periode — % Lulus ('+filterLabel+')',_ukpHeatmap(hmTingkatan,hmPeriodes,hmData))}
+
+    ${psBlock('Komposisi Lulus per Periode — '+filterLabel,
+      stackPeriodes.length>0
+        ?'<div style="position:relative;height:240px"><canvas id="ukp-chartStack"></canvas></div>'
+        :'<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>'
+    )}
+
+    ${psBlock('% Lulus per Tingkat — '+filterLabel,_ukpTingkatBar(tingBar))}
+
+    ${psBlock('Tabel Periode — '+filterLabel,_ukpPeriodeTable(pData))}`;
+
+  // --- CHART A: Grouped bar % lulus per periode ---
+  const cvA=document.getElementById('ukp-chartA');
+  if(cvA && pData.length>0){
+    _ukpChartA=new Chart(cvA.getContext('2d'),{
+      type:'bar',
+      data:{
+        labels:pData.map(p=>'P'+p.periode),
+        datasets:[{
+          label:'% Lulus',
+          data:pData.map(p=>p.selesai>0?Math.round(p.lulus/p.selesai*100):0),
+          backgroundColor:pData.map(p=>_ukpTingColor(p.tingkat)+'CC'),
+          borderColor:pData.map(p=>_ukpTingColor(p.tingkat)),
+          borderWidth:1,
+          borderRadius:4,
+          maxBarThickness:36,
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:false},
+          tooltip:{callbacks:{
+            title:items=>{const i=items[0].dataIndex;const p=pData[i];return 'Periode '+p.periode+(p.tingkat?' (Tingkat '+p.tingkat+')':'');},
+            label:item=>item.raw+'% lulus ('+fmtN(pData[item.dataIndex].lulus)+'/'+fmtN(pData[item.dataIndex].selesai)+')',
+          },backgroundColor:'#ffffff',titleColor:'#111827',bodyColor:'#6B7280',borderColor:'#EEF0F4',borderWidth:1,padding:10,cornerRadius:8}
+        },
+        scales:{
+          x:{grid:{display:false},border:{color:'#D1D5DB'},ticks:{color:'#9CA3AF',font:{size:11},autoSkip:false,maxRotation:45}},
+          y:{min:0,max:100,title:{display:true,text:'% Lulus',color:'#9CA3AF',font:{size:11}},grid:{color:'#EEF0F4'},border:{display:false},ticks:{color:'#9CA3AF',font:{size:11},callback:v=>v+'%'}}
+        }
+      }
+    });
+  }
+
+  // --- CHART C: Line chart % lulus per gelombang per tingkatan ---
+  const cvC=document.getElementById('ukp-chartC');
+  if(cvC && gelKeys.length>0){
+    const dashes=[[],[6,4],[3,3],[8,3,3,3]];
+    const dsC=gelTingkatan.map((tk,i)=>({
+      label:'Tingkat '+tk,
+      data:gelKeys.map(g=>{
+        const v=(gelForYear[String(g)]||{})[tk];
+        if(!v||v.selesai===0)return null;
+        return Math.round(v.lulus/v.selesai*100);
+      }),
+      borderColor:_ukpTingColor(tk),
+      backgroundColor:_ukpTingColor(tk)+'18',
+      borderWidth:2.5,borderDash:dashes[i%dashes.length],
+      pointBackgroundColor:_ukpTingColor(tk),pointBorderColor:'#ffffff',pointBorderWidth:2,pointRadius:5,pointHoverRadius:7,
+      tension:0.3,fill:false,spanGaps:false,
+    }));
+    _ukpChartC=new Chart(cvC.getContext('2d'),{
+      type:'line',
+      data:{labels:gelKeys.map(g=>'Gel. '+g),datasets:dsC},
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:true,position:'bottom',labels:{usePointStyle:true,padding:14,font:{size:11}}},
+          tooltip:{callbacks:{
+            title:items=>'Gelombang '+gelKeys[items[0].dataIndex],
+            label:item=>{
+              const g=gelKeys[item.dataIndex];const tk=gelTingkatan[item.datasetIndex];
+              const v=(gelForYear[String(g)]||{})[tk]||{selesai:0,lulus:0};
+              return ' '+item.dataset.label+': '+item.raw+'% ('+fmtN(v.lulus)+'/'+fmtN(v.selesai)+')';
+            }
+          },backgroundColor:'#ffffff',titleColor:'#111827',bodyColor:'#6B7280',borderColor:'#EEF0F4',borderWidth:1,padding:10,cornerRadius:8}
+        },
+        scales:{
+          x:{title:{display:true,text:'Gelombang',color:'#9CA3AF',font:{size:11}},grid:{display:false},border:{color:'#D1D5DB'},ticks:{color:'#9CA3AF',font:{size:11}}},
+          y:{min:0,max:100,title:{display:true,text:'% Lulus',color:'#9CA3AF',font:{size:11}},grid:{color:'#EEF0F4'},border:{display:false},ticks:{color:'#9CA3AF',font:{size:11},callback:v=>v+'%'}}
+        }
+      }
+    });
+  }
+
+  // --- CHART STACK: Stacked bar lulus vs tidak per periode ---
+  const cvS=document.getElementById('ukp-chartStack');
+  if(cvS && stackPeriodes.length>0){
+    _ukpChartStack=new Chart(cvS.getContext('2d'),{
+      type:'bar',
+      data:{
+        labels:stackPeriodes.map(p=>'P'+p.periode),
+        datasets:[
+          {label:'Lulus',data:stackPeriodes.map(p=>p.lulus),backgroundColor:'#059669CC',borderRadius:4,maxBarThickness:32},
+          {label:'Tidak Lulus',data:stackPeriodes.map(p=>p.selesai-p.lulus),backgroundColor:'#DC2626AA',borderRadius:4,maxBarThickness:32}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:true,position:'bottom',labels:{usePointStyle:true,padding:14,font:{size:11}}},
+          tooltip:{callbacks:{
+            title:items=>{const i=items[0].dataIndex;return 'Periode '+stackPeriodes[i].periode;},
+            label:item=>item.dataset.label+': '+fmtN(item.raw),
+          },backgroundColor:'#ffffff',titleColor:'#111827',bodyColor:'#6B7280',borderColor:'#EEF0F4',borderWidth:1,padding:10,cornerRadius:8}
+        },
+        scales:{
+          x:{stacked:true,grid:{display:false},border:{color:'#D1D5DB'},ticks:{color:'#9CA3AF',font:{size:11},autoSkip:false,maxRotation:45}},
+          y:{stacked:true,title:{display:true,text:'Jumlah Peserta',color:'#9CA3AF',font:{size:11}},grid:{color:'#EEF0F4'},border:{display:false},ticks:{color:'#9CA3AF',font:{size:11},callback:v=>fmtN(v)},beginAtZero:true}
+        }
+      }
+    });
+  }
 }
 
-function batchTableUKP(rows) {
-  if(!rows||!rows.length) return '<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>';
+// --- UKP helper: Heatmap tingkat × periode ---
+function _ukpHeatmap(tingkatan,periodes,data){
+  if(!tingkatan.length||!periodes.length)return '<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>';
+  const blues=['#F0F7FF','#DBEAFE','#93C5FD','#3B82F6','#1D4ED8','#1E3A8A'];
+  function hColor(pct){
+    if(pct<0)return '#F3F4F6';
+    const i=Math.min(Math.floor(pct/20),5);return blues[i];
+  }
+  function hText(pct){return pct>=60?'#ffffff':'#1E3A8A';}
+  let h='<div style="overflow-x:auto"><table style="width:100%;border-collapse:separate;border-spacing:3px;font-size:11px;text-align:center">';
+  h+='<tr><td></td>'+periodes.map(p=>'<td style="color:var(--text3);font-size:10px;font-weight:500">P'+p+'</td>').join('')+'</tr>';
+  tingkatan.forEach(tk=>{
+    h+='<tr><td style="text-align:left;font-weight:500;color:var(--text2);white-space:nowrap;padding-right:6px">Ting. '+tk+'</td>';
+    periodes.forEach(p=>{
+      const key=tk+'|'+p;const d=data[key];
+      if(!d||d.s===0){
+        h+='<td style="background:#F3F4F6;border-radius:3px;padding:5px 3px;color:#9CA3AF;font-size:10px">—</td>';
+      } else {
+        const pct=Math.round(d.l/d.s*100);
+        h+='<td style="background:'+hColor(pct)+';color:'+hText(pct)+';border-radius:3px;padding:5px 3px;font-weight:500" title="'+pct+'% ('+d.l+'/'+d.s+')">'+pct+'%</td>';
+      }
+    });
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  h+='<div style="display:flex;align-items:center;gap:4px;margin-top:6px;font-size:10px;color:var(--text3)"><span>0%</span>';
+  blues.forEach(c=>{h+='<span style="display:inline-block;width:18px;height:10px;background:'+c+';border-radius:2px"></span>';});
+  h+='<span>100%</span></div>';
+  return h;
+}
+
+// --- UKP helper: % Lulus per tingkat horizontal bar ---
+function _ukpTingkatBar(arr){
+  if(!arr.length)return '<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>';
+  return '<div style="display:flex;flex-direction:column;gap:8px">'+arr.map(t=>{
+    const co=_ukpTingColor(t.tk);
+    return '<div style="display:flex;align-items:center;gap:8px">'
+      +'<span style="font-size:11px;color:var(--text2);min-width:68px;font-weight:500">'+t.label+'</span>'
+      +'<div style="flex:1;background:var(--bg3);border-radius:4px;height:20px;position:relative;overflow:hidden">'
+      +'<div style="width:'+t.pct+'%;height:100%;background:'+co+';border-radius:4px;transition:width 0.4s"></div></div>'
+      +'<span style="font-size:11px;font-weight:500;color:'+co+';min-width:40px;text-align:right">'+t.pct+'%</span>'
+      +'<span style="font-size:10px;color:var(--text3);min-width:60px">('+fmtN(t.lulus)+'/'+fmtN(t.selesai)+')</span>'
+      +'</div>';
+  }).join('')+'</div>';
+}
+
+// --- UKP helper: Tabel Periode ---
+function _ukpPeriodeTable(rows){
+  if(!rows||!rows.length)return '<div style="font-size:11px;color:var(--text3)">Tidak ada data</div>';
   return `<table class="batch-tbl">
-    <thead><tr><th>Batch</th><th class="r">Pendaftar</th><th class="r">Lulus</th><th class="r">% Lulus</th></tr></thead>
-    <tbody>${rows.map(b=>`<tr>
-      <td>${b.batch}</td>
-      <td class="r">${fmtN(b.hadir)}</td>
-      <td class="r">${fmtN(b.lulus)}</td>
-      <td class="r">${b.hadir>0?(b.lulus/b.hadir*100).toFixed(1)+'%':'—'}</td>
+    <thead><tr><th>Periode</th><th>Tingkat</th><th class="r">Selesai</th><th class="r">Lulus</th><th class="r">% Lulus</th></tr></thead>
+    <tbody>${rows.map(p=>`<tr>
+      <td>${p.periode}</td>
+      <td>${p.tingkat?'Ting. '+p.tingkat:'—'}</td>
+      <td class="r">${fmtN(p.selesai)}</td>
+      <td class="r">${fmtN(p.lulus)}</td>
+      <td class="r">${p.selesai>0?(p.lulus/p.selesai*100).toFixed(1)+'%':'—'}</td>
     </tr>`).join('')}</tbody>
   </table>`;
 }
