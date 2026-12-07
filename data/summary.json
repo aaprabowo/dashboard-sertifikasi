@@ -1,18 +1,18 @@
 {
-  "generated_at": "16 November 2026, 11:58:06",
-  "generated_ts": "2026-11-16T11:58:06.870904",
-  "total_peserta": 60230,
-  "total_lulus": 12961,
-  "avg_pct_lulus": 21.5,
+  "generated_at": "07 December 2026, 16:35:45",
+  "generated_ts": "2026-12-07T16:35:45.467215",
+  "total_peserta": 60227,
+  "total_lulus": 14999,
+  "avg_pct_lulus": 24.9,
   "total_tim": 8,
-  "total_angkatan": 103,
-  "total_hadir": 84659,
+  "total_angkatan": 104,
+  "total_hadir": 80961,
   "total_target": 4329,
-  "pct_capaian": 1955.6,
+  "pct_capaian": 1870.2,
   "tim_mencapai": 6,
   "total_beasiswa": 1584,
   "total_beasiswa_selesai": 4703,
-  "total_ac": 368,
+  "total_ac": 380,
   "akreditasi": {
     "lembaga": 8,
     "program": 19,
@@ -196,8 +196,8 @@
       "7": 245,
       "8": 3095,
       "9": 211,
-      "10": 30335,
-      "11": 8352
+      "10": 27743,
+      "11": 7246
     }
   },
   "teams": [
@@ -446,12 +446,12 @@
     {
       "team": "AC",
       "type": "count",
-      "total": 368,
-      "total_hadir": 368,
+      "total": 380,
+      "total_hadir": 380,
       "lulus": 0,
       "tidak_lulus": 0,
       "pct_lulus": 0,
-      "total_angkatan": 23,
+      "total_angkatan": 24,
       "targets": {
         "2026": 100
       },
@@ -508,14 +508,14 @@
             "lulus": 0
           },
           "10": {
-            "total": 12,
+            "total": 24,
             "lulus": 0
           }
         }
       },
       "hadir_by_year": {
         "2025": 111,
-        "2026": 257
+        "2026": 269
       },
       "detail": {
         "hasil_by_year": {
@@ -525,7 +525,7 @@
             "Kurang Optimal": 9
           },
           "2026": {
-            "Optimal": 170,
+            "Optimal": 182,
             "Cukup Optimal": 57,
             "Kurang Optimal": 30
           }
@@ -757,6 +757,13 @@
               "optimal": 12,
               "cukup": 0,
               "kurang": 0
+            },
+            {
+              "batch": "Batch 24",
+              "total": 12,
+              "optimal": 12,
+              "cukup": 0,
+              "kurang": 0
             }
           ]
         },
@@ -808,7 +815,7 @@
             "Kepala Seksi Pengawasan IV": 6,
             "Kepala Seksi Administrasi dan Bimbingan Pemeriksaan": 1,
             "Kepala Subbagian Umum dan Kepatuhan Internal": 2,
-            "Pelaksana": 61,
+            "Pelaksana": 73,
             "Kepala Subbagian Pengelolaan Barang Milik Negara": 1,
             "PTP Ahli Pertama": 4,
             "Arsiparis Ahli Pertama": 2,
@@ -7532,16 +7539,10 @@
       "tidak_lulus": 8815,
       "kelulusan_dist_by_year": {
         "2026": {
-          "Lulus": 2880,
-          "Mengulang": 1747,
-          "Tidak Lulus": 814,
-          "Pembatalan": 1
-        },
-        "2025": {
-          "Mengulang": 5108,
-          "Lulus": 2392,
-          "Tidak Lulus": 974,
-          "Pembatalan": 8,
+          "Lulus": 5272,
+          "Mengulang": 6855,
+          "Tidak Lulus": 1788,
+          "Pembatalan": 9,
           "Penalti": 163
         }
       },
@@ -7573,21 +7574,14 @@
         }
       },
       "hadir_by_year": {
-        "2026": 5442,
-        "2025": 8645
+        "2026": 14087
       },
       "funnel_by_year": {
         "2026": {
-          "pendaftar": 6689,
-          "lolos_verifikasi": 5569,
-          "hadir": 5442,
-          "lulus": 2880
-        },
-        "2025": {
-          "pendaftar": 9000,
-          "lolos_verifikasi": 9000,
-          "hadir": 8645,
-          "lulus": 2392
+          "pendaftar": 15689,
+          "lolos_verifikasi": 14569,
+          "hadir": 14087,
+          "lulus": 5272
         }
       },
       "error": null
@@ -7595,33 +7589,112 @@
     {
       "team": "UKP",
       "type": "pct",
-      "total": 36143,
-      "total_hadir": 36143,
-      "lulus": 5582,
-      "tidak_lulus": 30561,
-      "pct_lulus": 15.4,
+      "total": 36140,
+      "total_selesai": 32433,
+      "total_hadir": 32433,
+      "lulus": 7620,
+      "tidak_lulus": 24813,
+      "pct_lulus": 23.5,
       "total_angkatan": 16,
+      "total_gelombang": 2,
       "targets": {},
       "months_by_year": {
         "2026": {
           "10": {
-            "total": 27791,
+            "total": 25187,
             "lulus": 5582
           },
           "11": {
-            "total": 8352,
-            "lulus": 0
+            "total": 7246,
+            "lulus": 2038
           }
         }
       },
       "hadir_by_year": {
-        "2026": 36143
+        "2026": 32433
       },
-      "funnel_by_year": {
+      "timeseries_by_year": {
         "2026": {
-          "pendaftar": 36143,
-          "lolos_verifikasi": 0,
-          "lulus": 5582
+          "1": {
+            "A": 1876
+          },
+          "2": {
+            "A": 2801
+          },
+          "3": {
+            "B": 2250
+          },
+          "4": {
+            "B": 4166
+          },
+          "5": {
+            "C": 1025
+          },
+          "6": {
+            "C": 2015
+          },
+          "7": {
+            "B": 4484
+          },
+          "8": {
+            "B": 6570
+          },
+          "9": {
+            "B": 527
+          },
+          "10": {
+            "B": 797
+          },
+          "11": {
+            "C": 354
+          },
+          "12": {
+            "C": 656
+          },
+          "13": {
+            "A": 436
+          },
+          "14": {
+            "A": 713
+          },
+          "15": {
+            "B": 1223
+          },
+          "16": {
+            "B": 2540
+          }
+        }
+      },
+      "gelombang_by_year": {
+        "2026": {
+          "1": {
+            "A": {
+              "selesai": 4677,
+              "lulus": 883
+            },
+            "B": {
+              "selesai": 17470,
+              "lulus": 3257
+            },
+            "C": {
+              "selesai": 3040,
+              "lulus": 1442
+            }
+          },
+          "2": {
+            "B": {
+              "selesai": 5087,
+              "lulus": 1442
+            },
+            "A": {
+              "selesai": 1149,
+              "lulus": 155
+            },
+            "C": {
+              "selesai": 1010,
+              "lulus": 441
+            }
+          }
         }
       },
       "error": null
