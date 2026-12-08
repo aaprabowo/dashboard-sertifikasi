@@ -1,14 +1,14 @@
 {
-  "generated_at": "07 December 2026, 16:35:45",
-  "generated_ts": "2026-12-07T16:35:45.467215",
+  "generated_at": "08 December 2026, 15:11:51",
+  "generated_ts": "2026-12-08T15:11:51.911054",
   "total_peserta": 60227,
   "total_lulus": 14999,
   "avg_pct_lulus": 24.9,
   "total_tim": 8,
-  "total_angkatan": 104,
-  "total_hadir": 80961,
+  "total_angkatan": 105,
+  "total_hadir": 81679,
   "total_target": 4329,
-  "pct_capaian": 1870.2,
+  "pct_capaian": 1886.8,
   "tim_mencapai": 6,
   "total_beasiswa": 1584,
   "total_beasiswa_selesai": 4703,
@@ -197,7 +197,7 @@
       "8": 3095,
       "9": 211,
       "10": 27743,
-      "11": 7246
+      "11": 7964
     }
   },
   "teams": [
@@ -7767,12 +7767,12 @@
     {
       "team": "Tes Lain",
       "type": "count",
-      "total": 25610,
-      "total_hadir": 25525,
+      "total": 26328,
+      "total_hadir": 26243,
       "lulus": 0,
       "tidak_lulus": 0,
       "pct_lulus": 0,
-      "total_angkatan": 43,
+      "total_angkatan": 44,
       "targets": {
         "2026": 320
       },
@@ -7817,6 +7817,10 @@
           "9": {
             "total": 211,
             "lulus": 0
+          },
+          "11": {
+            "total": 718,
+            "lulus": 0
           }
         },
         "2025": {
@@ -7827,13 +7831,13 @@
         }
       },
       "hadir_by_year": {
-        "2026": 14407,
+        "2026": 15125,
         "2025": 11118
       },
       "funnel_by_year": {
         "2026": {
-          "terdaftar": 14492,
-          "mengikuti": 14407,
+          "terdaftar": 15210,
+          "mengikuti": 15125,
           "tidak_mengikuti": 85,
           "belum_diproses": 0
         },
@@ -7848,7 +7852,7 @@
         "2026": {
           "non profilling": {
             "Psikotes": 449,
-            "TBI": 1065,
+            "TBI": 1783,
             "Lainnya": 77,
             "TPA": 60,
             "Mints Globe": 630,
