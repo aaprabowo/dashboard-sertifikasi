@@ -1,14 +1,14 @@
 {
-  "generated_at": "08 December 2026, 15:11:51",
-  "generated_ts": "2026-12-08T15:11:51.911054",
-  "total_peserta": 60227,
-  "total_lulus": 14999,
-  "avg_pct_lulus": 24.9,
+  "generated_at": "11 December 2026, 16:57:48",
+  "generated_ts": "2026-12-11T16:57:48.948878",
+  "total_peserta": 79015,
+  "total_lulus": 23093,
+  "avg_pct_lulus": 29.2,
   "total_tim": 8,
-  "total_angkatan": 105,
-  "total_hadir": 81679,
+  "total_angkatan": 113,
+  "total_hadir": 98262,
   "total_target": 4329,
-  "pct_capaian": 1886.8,
+  "pct_capaian": 2269.9,
   "tim_mencapai": 6,
   "total_beasiswa": 1584,
   "total_beasiswa_selesai": 4703,
@@ -196,8 +196,8 @@
       "7": 245,
       "8": 3095,
       "9": 211,
-      "10": 27743,
-      "11": 7964
+      "10": 30549,
+      "11": 25313
     }
   },
   "teams": [
@@ -7589,14 +7589,14 @@
     {
       "team": "UKP",
       "type": "pct",
-      "total": 36140,
-      "total_selesai": 32433,
-      "total_hadir": 32433,
-      "lulus": 7620,
-      "tidak_lulus": 24813,
-      "pct_lulus": 23.5,
-      "total_angkatan": 16,
-      "total_gelombang": 2,
+      "total": 54928,
+      "total_selesai": 49016,
+      "total_hadir": 49016,
+      "lulus": 15714,
+      "tidak_lulus": 33302,
+      "pct_lulus": 32.1,
+      "total_angkatan": 24,
+      "total_gelombang": 3,
       "targets": {},
       "months_by_year": {
         "2026": {
@@ -7605,13 +7605,13 @@
             "lulus": 5582
           },
           "11": {
-            "total": 7246,
-            "lulus": 2038
+            "total": 23829,
+            "lulus": 10132
           }
         }
       },
       "hadir_by_year": {
-        "2026": 32433
+        "2026": 49016
       },
       "timeseries_by_year": {
         "2026": {
@@ -7662,6 +7662,30 @@
           },
           "16": {
             "B": 2540
+          },
+          "17": {
+            "A": 672
+          },
+          "18": {
+            "A": 1106
+          },
+          "19": {
+            "B": 1437
+          },
+          "20": {
+            "B": 2276
+          },
+          "21": {
+            "C": 946
+          },
+          "22": {
+            "C": 1684
+          },
+          "23": {
+            "B": 2617
+          },
+          "24": {
+            "B": 5845
           }
         }
       },
@@ -7693,6 +7717,20 @@
             "C": {
               "selesai": 1010,
               "lulus": 441
+            }
+          },
+          "3": {
+            "A": {
+              "selesai": 1778,
+              "lulus": 332
+            },
+            "B": {
+              "selesai": 12175,
+              "lulus": 6286
+            },
+            "C": {
+              "selesai": 2630,
+              "lulus": 1476
             }
           }
         }
@@ -7807,7 +7845,7 @@
             "lulus": 0
           },
           "10": {
-            "total": 800,
+            "total": 3606,
             "lulus": 0
           },
           "8": {
@@ -7819,7 +7857,7 @@
             "lulus": 0
           },
           "11": {
-            "total": 718,
+            "total": 1484,
             "lulus": 0
           }
         },
