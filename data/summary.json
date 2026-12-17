@@ -1,16 +1,16 @@
 {
-  "generated_at": "11 December 2026, 16:57:48",
-  "generated_ts": "2026-12-11T16:57:48.948878",
+  "generated_at": "17 December 2026, 09:40:55",
+  "generated_ts": "2026-12-17T09:40:55.326583",
   "total_peserta": 79015,
   "total_lulus": 23093,
   "avg_pct_lulus": 29.2,
   "total_tim": 8,
   "total_angkatan": 113,
-  "total_hadir": 98262,
+  "total_hadir": 98333,
   "total_target": 4329,
-  "pct_capaian": 2269.9,
+  "pct_capaian": 2271.5,
   "tim_mencapai": 6,
-  "total_beasiswa": 1584,
+  "total_beasiswa": 1655,
   "total_beasiswa_selesai": 4703,
   "total_ac": 380,
   "akreditasi": {
@@ -196,8 +196,8 @@
       "7": 245,
       "8": 3095,
       "9": 211,
-      "10": 30549,
-      "11": 25313
+      "10": 27743,
+      "11": 24547
     }
   },
   "teams": [
@@ -847,10 +847,10 @@
     {
       "team": "Beasiswa",
       "type": "count",
-      "total": 1584,
-      "total_hadir": 1584,
+      "total": 1655,
+      "total_hadir": 1655,
       "total_selesai": 4703,
-      "total_terdaftar": 6323,
+      "total_terdaftar": 6885,
       "lulus": 0,
       "tidak_lulus": 0,
       "pct_lulus": 0,
@@ -1419,7 +1419,7 @@
             "lulus": 0
           },
           "7": {
-            "total": 11,
+            "total": 18,
             "lulus": 0
           },
           "6": {
@@ -1427,7 +1427,7 @@
             "lulus": 0
           },
           "8": {
-            "total": 23,
+            "total": 60,
             "lulus": 0
           },
           "5": {
@@ -1435,7 +1435,7 @@
             "lulus": 0
           },
           "9": {
-            "total": 10,
+            "total": 37,
             "lulus": 0
           }
         }
@@ -1443,17 +1443,17 @@
       "detail": {
         "dn_ln": {
           "Dalam Negeri": {
-            "aktif": 1210,
+            "aktif": 1231,
             "selesai": 3186
           },
           "Luar Negeri": {
-            "aktif": 374,
+            "aktif": 424,
             "selesai": 1517
           }
         },
         "jenjang": {
           "S2": {
-            "aktif": 451,
+            "aktif": 521,
             "selesai": 2585
           },
           "DIII": {
@@ -1465,7 +1465,7 @@
             "selesai": 322
           },
           "S3": {
-            "aktif": 130,
+            "aktif": 131,
             "selesai": 141
           },
           "S1": {
@@ -1477,8 +1477,8 @@
           "DIII": 629,
           "DIV": 324,
           "S1": 50,
-          "S2": 451,
-          "S3": 130
+          "S2": 521,
+          "S3": 131
         },
         "provider": {
           "PKN STAN": {
@@ -1486,7 +1486,7 @@
             "selesai": 1829
           },
           "LPDP": {
-            "aktif": 358,
+            "aktif": 383,
             "selesai": 1615
           },
           "FETA": {
@@ -1525,6 +1525,14 @@
             "aktif": 30,
             "selesai": 0
           },
+          "STIN": {
+            "aktif": 12,
+            "selesai": 17
+          },
+          "ADB": {
+            "aktif": 25,
+            "selesai": 4
+          },
           "JISPA": {
             "aktif": 12,
             "selesai": 16
@@ -1533,41 +1541,41 @@
             "aktif": 0,
             "selesai": 26
           },
-          "STIN": {
-            "aktif": 7,
-            "selesai": 17
-          },
           "Beasiswa Internal": {
             "aktif": 0,
             "selesai": 23
+          },
+          "Unhan": {
+            "aktif": 11,
+            "selesai": 10
           },
           "KOICA": {
             "aktif": 2,
             "selesai": 18
           },
-          "Unhan": {
+          "JICA": {
             "aktif": 9,
-            "selesai": 10
-          },
-          "ADB": {
-            "aktif": 13,
-            "selesai": 4
+            "selesai": 8
           },
           "FETA-AAI": {
             "aktif": 0,
             "selesai": 17
           },
-          "JICA": {
-            "aktif": 7,
-            "selesai": 8
-          },
           "MINTS-AAI": {
             "aktif": 0,
             "selesai": 12
           },
+          "Chinese Government Scholarship": {
+            "aktif": 9,
+            "selesai": 1
+          },
           "New Zealand Scholarship": {
             "aktif": 2,
             "selesai": 5
+          },
+          "SSMP": {
+            "aktif": 7,
+            "selesai": 0
           },
           "GRIPS": {
             "aktif": 0,
@@ -1589,15 +1597,15 @@
             "aktif": 5,
             "selesai": 0
           },
+          "Chevening": {
+            "aktif": 1,
+            "selesai": 4
+          },
           "LPDP-JICA": {
             "aktif": 4,
             "selesai": 0
           },
           "Japan - IMF": {
-            "aktif": 0,
-            "selesai": 4
-          },
-          "Chevening": {
             "aktif": 0,
             "selesai": 4
           },
@@ -1625,11 +1633,23 @@
             "aktif": 2,
             "selesai": 0
           },
+          "MEXT - Japan": {
+            "aktif": 2,
+            "selesai": 0
+          },
           "Japan-WCO Scholarship": {
             "aktif": 1,
             "selesai": 1
           },
           "China Scholarship Council": {
+            "aktif": 2,
+            "selesai": 0
+          },
+          "EDCF Academy Master's Scholarship": {
+            "aktif": 2,
+            "selesai": 0
+          },
+          "Beasiswa UIII": {
             "aktif": 2,
             "selesai": 0
           },
@@ -1642,10 +1662,6 @@
             "selesai": 2
           },
           "MIS": {
-            "aktif": 1,
-            "selesai": 0
-          },
-          "MEXT - Japan": {
             "aktif": 1,
             "selesai": 0
           },
@@ -1673,9 +1689,17 @@
             "aktif": 1,
             "selesai": 0
           },
-          "Chinese Government Scholarship": {
-            "aktif": 0,
-            "selesai": 1
+          "JERA Asia Scholarship": {
+            "aktif": 1,
+            "selesai": 0
+          },
+          "Global Korea Scholarship": {
+            "aktif": 1,
+            "selesai": 0
+          },
+          "LPDP-Georgetown University Asia Pacific": {
+            "aktif": 1,
+            "selesai": 0
           },
           "CGS": {
             "aktif": 0,
@@ -1771,13 +1795,13 @@
             "aktif": 5,
             "selesai": 22
           },
+          "National University of Singapore (NUS)": {
+            "aktif": 9,
+            "selesai": 9
+          },
           "The University of Melbourne - Universitas Indonesia": {
             "aktif": 0,
             "selesai": 18
-          },
-          "National University of Singapore (NUS)": {
-            "aktif": 7,
-            "selesai": 9
           },
           "UCL (University College London)": {
             "aktif": 2,
@@ -1807,6 +1831,14 @@
             "aktif": 1,
             "selesai": 5
           },
+          "Tsinghua University": {
+            "aktif": 3,
+            "selesai": 0
+          },
+          "Peking University": {
+            "aktif": 3,
+            "selesai": 0
+          },
           "University of California, Berkeley (UCB)": {
             "aktif": 0,
             "selesai": 3
@@ -1831,6 +1863,10 @@
             "aktif": 1,
             "selesai": 0
           },
+          "Shanghai Jiao Tong": {
+            "aktif": 1,
+            "selesai": 0
+          },
           "University of Pennsylvania": {
             "aktif": 0,
             "selesai": 1
@@ -1838,11 +1874,11 @@
         },
         "ptud_status": {
           "PTUD": {
-            "aktif": 131,
+            "aktif": 140,
             "selesai": 411
           },
           "Non PTUD": {
-            "aktif": 1453,
+            "aktif": 1515,
             "selesai": 4292
           }
         },
@@ -1854,14 +1890,14 @@
             },
             "Magister Manajemen": {
               "ptud": 0,
-              "non_ptud": 179
+              "non_ptud": 181
             },
             "Magister Ilmu Ekonomi": {
               "ptud": 0,
               "non_ptud": 106
             },
             "Master of Public Administration": {
-              "ptud": 62,
+              "ptud": 63,
               "non_ptud": 35
             },
             "Magister Ilmu Komunikasi": {
@@ -1874,7 +1910,7 @@
             },
             "Master of Public Policy": {
               "ptud": 25,
-              "non_ptud": 61
+              "non_ptud": 62
             },
             "Magister Ekonomika Pembangunan": {
               "ptud": 0,
@@ -1886,7 +1922,7 @@
             },
             "Magister Perencanaan Ekonomi dan Kebijakan Pembangunan": {
               "ptud": 0,
-              "non_ptud": 45
+              "non_ptud": 46
             },
             "Magister Ilmu Hukum": {
               "ptud": 0,
@@ -1924,11 +1960,11 @@
               "ptud": 11,
               "non_ptud": 9
             },
-            "Magister Manajemen dan Kebijakan Publik": {
-              "ptud": 0,
-              "non_ptud": 18
-            },
             "Magister Kajian Intelijen": {
+              "ptud": 0,
+              "non_ptud": 19
+            },
+            "Magister Manajemen dan Kebijakan Publik": {
               "ptud": 0,
               "non_ptud": 18
             },
@@ -1952,13 +1988,17 @@
               "ptud": 0,
               "non_ptud": 15
             },
+            "Magister Ilmu Administrasi Publik": {
+              "ptud": 0,
+              "non_ptud": 14
+            },
             "Master of International Development Policy": {
               "ptud": 0,
               "non_ptud": 14
             },
-            "Magister Ilmu Administrasi Publik": {
+            "Magister Administrasi Publik": {
               "ptud": 0,
-              "non_ptud": 13
+              "non_ptud": 14
             },
             "Magister Media dan Komunikasi": {
               "ptud": 0,
@@ -1968,11 +2008,11 @@
               "ptud": 0,
               "non_ptud": 13
             },
-            "Magister Administrasi Publik": {
-              "ptud": 0,
-              "non_ptud": 13
-            },
             "Master of Commerce": {
+              "ptud": 0,
+              "non_ptud": 12
+            },
+            "Magister Ilmu Administrasi": {
               "ptud": 0,
               "non_ptud": 12
             },
@@ -1980,7 +2020,7 @@
               "ptud": 0,
               "non_ptud": 12
             },
-            "Magister Ilmu Administrasi": {
+            "Magister Ekonomi Pertahanan": {
               "ptud": 0,
               "non_ptud": 11
             },
@@ -2011,10 +2051,6 @@
             "Executive Master in Diplomacy and International Affairs": {
               "ptud": 0,
               "non_ptud": 11
-            },
-            "Magister Ekonomi Pertahanan": {
-              "ptud": 0,
-              "non_ptud": 10
             },
             "Magister Ilmu Manajemen": {
               "ptud": 0,
@@ -2100,6 +2136,10 @@
               "ptud": 0,
               "non_ptud": 7
             },
+            "Magister Ilmu Ekonomi dan Master of Environmental and Resource Economics": {
+              "ptud": 0,
+              "non_ptud": 7
+            },
             "Master of Property": {
               "ptud": 0,
               "non_ptud": 7
@@ -2121,6 +2161,10 @@
               "non_ptud": 6
             },
             "Master in Taxation Policy and Management": {
+              "ptud": 0,
+              "non_ptud": 6
+            },
+            "Magister Intelijen Medik": {
               "ptud": 0,
               "non_ptud": 6
             },
@@ -2156,6 +2200,10 @@
               "ptud": 5,
               "non_ptud": 0
             },
+            "Master of Science in Public Policy and Management": {
+              "ptud": 1,
+              "non_ptud": 4
+            },
             "Master of Information Technology": {
               "ptud": 1,
               "non_ptud": 4
@@ -2179,6 +2227,10 @@
             "Master of Governance and Public Policy": {
               "ptud": 0,
               "non_ptud": 5
+            },
+            "Master Public Administration": {
+              "ptud": 3,
+              "non_ptud": 2
             },
             "Magister Manajemen Sumber Daya Manusia": {
               "ptud": 0,
@@ -2220,10 +2272,6 @@
               "ptud": 0,
               "non_ptud": 4
             },
-            "Master of Science in Public Policy and Management": {
-              "ptud": 1,
-              "non_ptud": 3
-            },
             "Magister Ilmu Perpustakaan": {
               "ptud": 0,
               "non_ptud": 4
@@ -2260,11 +2308,23 @@
               "ptud": 0,
               "non_ptud": 4
             },
+            "Master of Public Management and Policy Analysis": {
+              "ptud": 0,
+              "non_ptud": 4
+            },
             "Magister Ekonomika Pembangunan - Graduate School of Innovation and Practice for Smart Society": {
               "ptud": 0,
               "non_ptud": 4
             },
             "Magister Keamanan Maritim": {
+              "ptud": 0,
+              "non_ptud": 4
+            },
+            "Master of Science in Digital Economies": {
+              "ptud": 0,
+              "non_ptud": 4
+            },
+            "Master in Fiscal and Tax Law": {
               "ptud": 0,
               "non_ptud": 4
             },
@@ -2356,6 +2416,10 @@
               "ptud": 0,
               "non_ptud": 3
             },
+            "Master of Policy Economics": {
+              "ptud": 0,
+              "non_ptud": 3
+            },
             "Master of International Business": {
               "ptud": 2,
               "non_ptud": 1
@@ -2383,6 +2447,14 @@
             "MSc Digital Economies": {
               "ptud": 0,
               "non_ptud": 3
+            },
+            "One-year Master's Program of Public Policy": {
+              "ptud": 0,
+              "non_ptud": 3
+            },
+            "Master’s Degree of Public Administration": {
+              "ptud": 3,
+              "non_ptud": 0
             },
             "Master of Cyber Security": {
               "ptud": 0,
@@ -2548,10 +2620,6 @@
               "ptud": 0,
               "non_ptud": 2
             },
-            "Master of Policy Economics": {
-              "ptud": 0,
-              "non_ptud": 2
-            },
             "Master of Marketing Communications": {
               "ptud": 2,
               "non_ptud": 0
@@ -2592,10 +2660,6 @@
               "ptud": 0,
               "non_ptud": 2
             },
-            "Magister Intelijen Medik": {
-              "ptud": 0,
-              "non_ptud": 2
-            },
             "Magister Hukum Keadaan Darurat": {
               "ptud": 0,
               "non_ptud": 2
@@ -2604,11 +2668,11 @@
               "ptud": 0,
               "non_ptud": 2
             },
-            "Master of Sustainable Energy (Management)": {
+            "Magister Manajemen Pertahanan": {
               "ptud": 0,
               "non_ptud": 2
             },
-            "Master of Science in Digital Economies": {
+            "Master of Sustainable Energy (Management)": {
               "ptud": 0,
               "non_ptud": 2
             },
@@ -2633,6 +2697,26 @@
               "non_ptud": 2
             },
             "Master Of Cyber Security": {
+              "ptud": 0,
+              "non_ptud": 2
+            },
+            "Master in Economic Development": {
+              "ptud": 0,
+              "non_ptud": 2
+            },
+            "Master of Science in Sustainable and Green Finance": {
+              "ptud": 2,
+              "non_ptud": 0
+            },
+            "Master of Infrastructure Development Policy": {
+              "ptud": 0,
+              "non_ptud": 2
+            },
+            "LLM International Tax Law": {
+              "ptud": 0,
+              "non_ptud": 2
+            },
+            "Master in Diplomacy and International Affairs (EMDIA)": {
               "ptud": 0,
               "non_ptud": 2
             },
@@ -3248,10 +3332,6 @@
               "ptud": 0,
               "non_ptud": 1
             },
-            "Master of Public Management and Policy Analysis": {
-              "ptud": 0,
-              "non_ptud": 1
-            },
             "Master of Fiscal and Tax Law": {
               "ptud": 0,
               "non_ptud": 1
@@ -3263,10 +3343,6 @@
             "Magister Ilmu Administrasi - Master of Public Policy and Management": {
               "ptud": 1,
               "non_ptud": 0
-            },
-            "Magister Manajemen Pertahanan": {
-              "ptud": 0,
-              "non_ptud": 1
             },
             "Master of International Economics and Finance": {
               "ptud": 0,
@@ -3313,6 +3389,82 @@
               "non_ptud": 1
             },
             "Master of Digital Communication": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Doktor Ilmu Manajemen": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Taxation Policy and Management": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "MSc in Accounting and Financial Analytics": {
+              "ptud": 1,
+              "non_ptud": 0
+            },
+            "Master's Programme In Civil and Architectural Engineering": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Public Management and Policy Analysis": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Arts in Public Management and Policy Analysis Program": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Two-year Master's Program of Public Policy": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Magister Sains Akuntansi dan Accounting and Finance": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Magister Ilmu Kimia": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Science in Sustainability": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "MSc (Taught) in AI and Sustainable Development": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Magister Matematika": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master in Business Analytics and Data Science": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Public Policy Specializing in Climate Change": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Finance (Sustainable Finance)": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Solar Energy, Law, Economics, and Management": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Manajemen Pembangunan Daerah": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Arts in Public Management": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
+            "Master of Science in International Cooperation Policy": {
               "ptud": 0,
               "non_ptud": 1
             },
@@ -3472,10 +3624,6 @@
               "ptud": 0,
               "non_ptud": 1
             },
-            "Master of Science in Sustainable and Green Finance": {
-              "ptud": 1,
-              "non_ptud": 0
-            },
             "Magister Ilmu Administrasi dan Kebijakan Publik": {
               "ptud": 0,
               "non_ptud": 1
@@ -3625,10 +3773,6 @@
               "non_ptud": 1
             },
             "Master of Onternational Economics and Finance": {
-              "ptud": 0,
-              "non_ptud": 1
-            },
-            "Master Public Administration": {
               "ptud": 0,
               "non_ptud": 1
             },
@@ -4153,10 +4297,6 @@
               "non_ptud": 1
             },
             "Kimia": {
-              "ptud": 0,
-              "non_ptud": 1
-            },
-            "LLM International Tax Law": {
               "ptud": 0,
               "non_ptud": 1
             },
@@ -5958,6 +6098,10 @@
               "ptud": 0,
               "non_ptud": 1
             },
+            "Phd in Global Governance Program": {
+              "ptud": 0,
+              "non_ptud": 1
+            },
             "Doctor of Philosophy in Accounting": {
               "ptud": 0,
               "non_ptud": 1
@@ -6353,18 +6497,18 @@
           }
         },
         "ue1": {
-          "DJP": 2634,
-          "DJBC": 1464,
-          "DJPB": 651,
-          "DJKN": 345,
-          "Setjen": 292,
-          "BPPK": 197,
-          "Itjen": 155,
-          "DJA": 130,
+          "DJP": 2664,
+          "DJBC": 1475,
+          "DJPB": 656,
+          "DJKN": 351,
+          "Setjen": 295,
+          "BPPK": 198,
+          "Itjen": 157,
+          "DJA": 133,
           "DJSEF": 113,
-          "DJPPR": 81,
-          "DJSPSK": 76,
-          "DJPK": 59,
+          "DJPPR": 87,
+          "DJSPSK": 78,
+          "DJPK": 61,
           "BaTii": 36,
           "LNSW": 18,
           "BKF": 11,
@@ -6380,7 +6524,7 @@
           "Akuntansi - Alih Program": 264,
           "Kepabeanan dan Cukai - Alih Program": 251,
           "Magister Akuntansi": 223,
-          "Magister Manajemen": 179,
+          "Magister Manajemen": 181,
           "Akuntansi Sektor Publik": 178,
           "Diploma III Pajak": 169,
           "Kepabeanan dan Cukai": 168,
@@ -6389,10 +6533,10 @@
           "Akuntansi Sektor Publik Program Sarjana Terapan": 121,
           "D4 Akuntansi Sektor Publik": 112,
           "Magister Ilmu Ekonomi": 106,
-          "Master of Public Administration": 97,
+          "Master of Public Administration": 98,
           "Magister Ilmu Komunikasi": 93,
           "Master of Public Policy and Management": 92,
-          "Master of Public Policy": 86,
+          "Master of Public Policy": 87,
           "Diploma III Akuntansi": 67,
           "Manajemen Aset": 62,
           "Magister Ekonomika Pembangunan": 62,
@@ -6400,8 +6544,8 @@
           "Ilmu Hukum": 55,
           "Manajemen Keuangan Negara": 53,
           "Master of International Tax": 49,
+          "Magister Perencanaan Ekonomi dan Kebijakan Pembangunan": 46,
           "Manajemen": 46,
-          "Magister Perencanaan Ekonomi dan Kebijakan Pembangunan": 45,
           "Manajemen Aset Publik": 45,
           "PBB/ Penilai": 40,
           "Pendidikan Ilmu Kepegawaian": 37,
@@ -6414,23 +6558,24 @@
           "Magister Kepemimpinan dan Inovasi Kebijakan": 21,
           "Diploma III Kebendaharaan Negara": 21,
           "Master in Public Policy": 20,
+          "Magister Kajian Intelijen": 19,
           "Magister Manajemen dan Kebijakan Publik": 18,
-          "Magister Kajian Intelijen": 18,
           "Diploma III PBB/Penilai": 17,
           "Master of Laws": 16,
           "Master of Data Science": 15,
           "Master of Accounting": 15,
           "Master of International and Development Economics": 15,
           "Doctor of Philosophy": 14,
+          "Magister Ilmu Administrasi Publik": 14,
           "Master of International Development Policy": 14,
-          "Magister Ilmu Administrasi Publik": 13,
+          "Magister Administrasi Publik": 14,
           "Magister Media dan Komunikasi": 13,
           "Master of Applied Economics": 13,
-          "Magister Administrasi Publik": 13,
           "Master of Commerce": 12,
+          "Magister Ilmu Administrasi": 12,
           "Ilmu Ekonomi": 12,
           "Magister Komunikasi": 12,
-          "Magister Ilmu Administrasi": 11,
+          "Magister Ekonomi Pertahanan": 11,
           "Magister Kebijakan Publik": 11,
           "Master in Public Administration": 11,
           "Public Policy": 11,
@@ -6439,7 +6584,6 @@
           "Ekonomika Pembangunan": 11,
           "Perencanaan dan Kebijakan Publik": 11,
           "Executive Master in Diplomacy and International Affairs": 11,
-          "Magister Ekonomi Pertahanan": 10,
           "Magister Ilmu Manajemen": 9,
           "International Tax Law LLM": 9,
           "Master of Professional Accounting": 9,
@@ -6463,14 +6607,17 @@
           "Master of Management (Human Resources)": 7,
           "Master of Management (Finance)": 7,
           "Master of Business": 7,
+          "Magister Ilmu Ekonomi dan Master of Environmental and Resource Economics": 7,
           "Master of Property": 7,
           "Public Policy and Management": 7,
           "Ilmu Akuntansi": 7,
           "Magister Teknologi Informasi e-Government": 7,
           "PhD in Economics": 6,
+          "Doktor Ilmu Manajemen": 6,
           "Ilmu Manajemen": 6,
           "Magister Perencanaan dan Kebijakan Publik": 6,
           "Master in Taxation Policy and Management": 6,
+          "Magister Intelijen Medik": 6,
           "Master of Law": 6,
           "Master of Business Taxation": 6,
           "Sains Manajemen": 6,
@@ -6479,10 +6626,10 @@
           "Master of Public Policy Management - Magister Ilmu Administrasi": 6,
           "Master of Information Systems - Magister Teknologi Informasi": 6,
           "PhD in Accounting": 5,
-          "Doktor Ilmu Manajemen": 5,
           "Master of Business Analytics": 5,
           "Master of Global Media Communication": 5,
           "Doktor Ilmu Administrasi": 5,
+          "Master of Science in Public Policy and Management": 5,
           "Master of Information Technology": 5,
           "Master of International Tax Law": 5,
           "Master of Finance": 5,
@@ -6491,6 +6638,7 @@
           "Manajemen Ilmu Kepegawaian": 5,
           "Magister Hukum Bisnis dan Kenegaraan": 5,
           "Master of Governance and Public Policy": 5,
+          "Master Public Administration": 5,
           "Magister Manajemen Sumber Daya Manusia": 5,
           "Master of Science in Policy Economics": 5,
           "Master of International Public Policy and Management": 5,
@@ -6503,7 +6651,6 @@
           "Doctor of Philosophy in Economics": 4,
           "Master of Public Policy - Magister Ilmu Ekonomi": 4,
           "Doktor Manajemen dan Kebijakan Publik": 4,
-          "Master of Science in Public Policy and Management": 4,
           "Magister Ilmu Perpustakaan": 4,
           "Master of Data Science and Innovation": 4,
           "PhD in Public Policy": 4,
@@ -6513,8 +6660,11 @@
           "Magister Ilmu Komputer": 4,
           "Macroeconomic Policy Program": 4,
           "Master of Public Management": 4,
+          "Master of Public Management and Policy Analysis": 4,
           "Magister Ekonomika Pembangunan - Graduate School of Innovation and Practice for Smart Society": 4,
           "Magister Keamanan Maritim": 4,
+          "Master of Science in Digital Economies": 4,
+          "Master in Fiscal and Tax Law": 4,
           "Master in International and Development Economics": 4,
           "Master of Science in Computer Information Systems": 4,
           "Master of Science in Management": 4,
@@ -6543,6 +6693,7 @@
           "Manajemen Aset Afirmasi": 3,
           "Magister Statistika dan Sains Data": 3,
           "Magister Manajemen dan Bisnis": 3,
+          "Master of Policy Economics": 3,
           "Master of International Business": 3,
           "Master of Economics": 3,
           "Master of Science in Human Capital Management": 3,
@@ -6550,6 +6701,8 @@
           "Master of Development Studies": 3,
           "Magister Pengembangan Sumber Daya Manusia": 3,
           "MSc Digital Economies": 3,
+          "One-year Master's Program of Public Policy": 3,
+          "Master’s Degree of Public Administration": 3,
           "Master of Cyber Security": 3,
           "Magister Kajian Ketahanan Nasional": 3,
           "Master in Public Administration in International Development": 3,
@@ -6596,7 +6749,6 @@
           "Magister Perencanaan Ekonomi Dan Kebijakan Pembangunan": 2,
           "Magister Ilmu Komunikas": 2,
           "Magister Manajemen–Sumber Daya Manusia": 2,
-          "Master of Policy Economics": 2,
           "Master of Marketing Communications": 2,
           "Master of Cybersecurity": 2,
           "Magister Media dan Ilmu Komunikasi": 2,
@@ -6610,17 +6762,21 @@
           "PhD in Business Administration": 2,
           "Master of Arts in International Public Policy": 2,
           "Diploma III Manajemen Aset": 2,
-          "Magister Intelijen Medik": 2,
           "Magister Hukum Keadaan Darurat": 2,
           "Magister Ilmu Administrasi Publik - Economics, Planning, and Public Policy Program": 2,
+          "Magister Manajemen Pertahanan": 2,
           "Master of Sustainable Energy (Management)": 2,
-          "Master of Science in Digital Economies": 2,
           "Master of Science in Criminal Justice": 2,
           "Master of Information Systems": 2,
           "Master of Public Economics": 2,
           "Magister Statistika": 2,
           "Master of Public Policy And Management": 2,
           "Master Of Cyber Security": 2,
+          "Master in Economic Development": 2,
+          "Master of Science in Sustainable and Green Finance": 2,
+          "Master of Infrastructure Development Policy": 2,
+          "LLM International Tax Law": 2,
+          "Master in Diplomacy and International Affairs (EMDIA)": 2,
           "Master of Professional Accounting and Business Performance": 2,
           "Magister Terapan Intelijen Medik": 2,
           "INTERNATIONAL TAX LAW": 2,
@@ -6851,12 +7007,10 @@
           "LLM International Oil and Gas Law and Policy": 1,
           "Master of Public Administration and Policy": 1,
           "Magister in Graduate School of International Development": 1,
-          "Master of Public Management and Policy Analysis": 1,
           "Master of Fiscal and Tax Law": 1,
           "PhD in Business and Management (Integrated)": 1,
           "Magister Ilmu Administrasi Publik - Master of Development Studies": 1,
           "Magister Ilmu Administrasi - Master of Public Policy and Management": 1,
-          "Magister Manajemen Pertahanan": 1,
           "Master of International Economics and Finance": 1,
           "Master of Climate Change": 1,
           "Doctor of Philosophy in Accounting and Auditing": 1,
@@ -6875,6 +7029,25 @@
           "Doctor of Philosophy in Law": 1,
           "Master of Digital Communication": 1,
           "Ph.D. International Development": 1,
+          "Master of Taxation Policy and Management": 1,
+          "MSc in Accounting and Financial Analytics": 1,
+          "Master's Programme In Civil and Architectural Engineering": 1,
+          "Public Management and Policy Analysis": 1,
+          "Master of Arts in Public Management and Policy Analysis Program": 1,
+          "Two-year Master's Program of Public Policy": 1,
+          "Magister Sains Akuntansi dan Accounting and Finance": 1,
+          "Magister Ilmu Kimia": 1,
+          "Master of Science in Sustainability": 1,
+          "MSc (Taught) in AI and Sustainable Development": 1,
+          "Magister Matematika": 1,
+          "Master in Business Analytics and Data Science": 1,
+          "Master of Public Policy Specializing in Climate Change": 1,
+          "Master of Finance (Sustainable Finance)": 1,
+          "Solar Energy, Law, Economics, and Management": 1,
+          "Phd in Global Governance Program": 1,
+          "Manajemen Pembangunan Daerah": 1,
+          "Master of Arts in Public Management": 1,
+          "Master of Science in International Cooperation Policy": 1,
           "Master of Science in Economics": 1,
           "Master Inovasi dan Kebijakan Publik": 1,
           "Doctor of Philosophy in Accounting": 1,
@@ -6923,7 +7096,6 @@
           "Fiscal Law and Tax Law": 1,
           "Doctorate of Research Management": 1,
           "Magister Perencanaan Ekonomi dan Pembangunan": 1,
-          "Master of Science in Sustainable and Green Finance": 1,
           "Magister Ilmu Administrasi dan Kebijakan Publik": 1,
           "Magister Teknologi Pembelajaran": 1,
           "Magister Manajemen Sistem Informasi": 1,
@@ -6973,7 +7145,6 @@
           "Master of Administrative Law": 1,
           "Master in Cyber Security": 1,
           "Master of Onternational Economics and Finance": 1,
-          "Master Public Administration": 1,
           "Master in Commerce - Applied Finance": 1,
           "Global Media and Communication": 1,
           "Master of Science in International Trade, Strategy and Operations": 1,
@@ -7124,7 +7295,6 @@
           "Masters in Public Administration (Human Resources)": 1,
           "Public Policy (MSc)": 1,
           "Kimia": 1,
-          "LLM International Tax Law": 1,
           "MSc - Behavioral Finance": 1,
           "Msc Behavioural Finance": 1,
           "Development Economics and Policy": 1,
@@ -7845,7 +8015,7 @@
             "lulus": 0
           },
           "10": {
-            "total": 3606,
+            "total": 800,
             "lulus": 0
           },
           "8": {
@@ -7857,7 +8027,7 @@
             "lulus": 0
           },
           "11": {
-            "total": 1484,
+            "total": 718,
             "lulus": 0
           }
         },
