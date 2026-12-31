@@ -1,14 +1,14 @@
 {
-  "generated_at": "31 December 2026, 10:32:19",
-  "generated_ts": "2026-12-31T10:32:19.659998",
-  "total_peserta": 90667,
-  "total_lulus": 25705,
-  "avg_pct_lulus": 28.4,
+  "generated_at": "31 December 2026, 11:02:12",
+  "generated_ts": "2026-12-31T11:02:12.474901",
+  "total_peserta": 95616,
+  "total_lulus": 26675,
+  "avg_pct_lulus": 27.9,
   "total_tim": 8,
-  "total_angkatan": 121,
-  "total_hadir": 108407,
+  "total_angkatan": 129,
+  "total_hadir": 112591,
   "total_target": 4329,
-  "pct_capaian": 2504.2,
+  "pct_capaian": 2600.9,
   "tim_mencapai": 6,
   "total_beasiswa": 1655,
   "total_beasiswa_selesai": 4703,
@@ -198,7 +198,7 @@
       "9": 211,
       "10": 30549,
       "11": 25313,
-      "12": 10074
+      "12": 14258
     }
   },
   "teams": [
@@ -7760,14 +7760,14 @@
     {
       "team": "UKP",
       "type": "pct",
-      "total": 66580,
-      "total_selesai": 59090,
-      "total_hadir": 59090,
-      "lulus": 18326,
-      "tidak_lulus": 40764,
-      "pct_lulus": 31.0,
-      "total_angkatan": 32,
-      "total_gelombang": 4,
+      "total": 71529,
+      "total_selesai": 63274,
+      "total_hadir": 63274,
+      "lulus": 19296,
+      "tidak_lulus": 43978,
+      "pct_lulus": 30.5,
+      "total_angkatan": 40,
+      "total_gelombang": 5,
       "targets": {},
       "months_by_year": {
         "2026": {
@@ -7780,13 +7780,13 @@
             "lulus": 10132
           },
           "12": {
-            "total": 10074,
-            "lulus": 2612
+            "total": 14258,
+            "lulus": 3582
           }
         }
       },
       "hadir_by_year": {
-        "2026": 59090
+        "2026": 63274
       },
       "timeseries_by_year": {
         "2026": {
@@ -7885,6 +7885,30 @@
           },
           "32": {
             "B": 3217
+          },
+          "33": {
+            "(tanpa tingkat)": 170
+          },
+          "34": {
+            "(tanpa tingkat)": 258
+          },
+          "35": {
+            "(tanpa tingkat)": 293
+          },
+          "36": {
+            "(tanpa tingkat)": 506
+          },
+          "37": {
+            "(tanpa tingkat)": 357
+          },
+          "38": {
+            "(tanpa tingkat)": 537
+          },
+          "39": {
+            "(tanpa tingkat)": 631
+          },
+          "40": {
+            "(tanpa tingkat)": 1432
           }
         }
       },
@@ -7948,6 +7972,12 @@
             "B": {
               "selesai": 7363,
               "lulus": 1735
+            }
+          },
+          "5": {
+            "(tanpa tingkat)": {
+              "selesai": 4184,
+              "lulus": 970
             }
           }
         }
